@@ -14,7 +14,7 @@ let selectedFile = null;
 
 // MQTT 配置： Mosquitto Public Broker
 const host = 'test.mosquitto.org';
-const port = 8080; 
+const port = 8081; 
 const path = '/mqtt'; 
 const clientId = 'web_client_' + parseInt(Math.random() * 100000);
 const attackTopic = 'school/ai/scarecrow/attack';
@@ -32,7 +32,7 @@ function connectMqtt() {
     client.connect({
         onSuccess: onConnect,
         onFailure: onFailure,
-        useSSL: false 
+        useSSL: true
     });
 }
 
