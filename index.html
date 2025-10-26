@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 校园 "稻草人" - 教学演示</title>
+    
+    <script src="exif-js.js"></script>
+    <script src="mqttws31.min.js" type="text/javascript"></script>
+    
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <div class="container">
+
+        <h1><b>AI "稻草人"——校园行为识别平台</b></h1>
+        
+        <div id="instruction-area" class="message-area">
+            <h3>操作步骤：</h3> 
+            <p>1. 点击“选择图片”按钮，上传待识别的图片。</p> 
+            <p>2. 点击“开始识别”按钮，等待模型推理。</p> 
+             <p>3. 查看识别结果是否正确。</p> 
+        </div>
+
+        <div class="flow-diagram">
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-content-box">
+                        <div id="original-info" class="model-info-output">
+                            <strong>图像说明:</strong><br>
+                            <a style="font-family:'微软雅黑 light', sans-serif;">上传待检测的图像，该图像将作为AI模型的输入进行测试。</a>
+                        </div>
+                        
+                        <div class="image-box">
+                            <div id="imagePlaceholder" class="image-placeholder-text">
+                                （等待上传...）
+                            </div>
+                            <img id="imagePreview" alt="图像预览" class="image-preview-canvas" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="step-bottom-box">
+                        <label for="imageUploader" class="custom-file-upload" id="upload-button-label">选择图片</label>
+                        <input type="file" id="imageUploader" accept="image/jpeg, image/jpg" style="display: none;">
+                    </div>
+                </div>
+                <div class="step-label">图像上传</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-content-box">
+                        <div id="modelInfo">
+                             <strong>模型说明:</strong><br>
+                            <a style="font-family:'微软雅黑 light', sans-serif;">这是一个多分类模型，能识别“儒雅”“涂鸦”等行为。</a>
+                        </div>
+                        
+                        <div id="noise-image-display" class="noise-display-box" style="margin-bottom: 0px; min-height: 250px;">
+                             <span>
+                                📦 <br> 
+                                <strong style="color: #ccc;">校园AI稻草人模型.pth</strong>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-bottom-box">
+                        <button id="process-btn" class="generate-button disabled" disabled>
+                            开始识别
+                        </button>
+                    </div>
+                </div>
+                <div class="step-label">模型推理</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-content-box">
+                        <div id="adversarial-info" class="model-info-output">
+                             <strong>结果反馈:</strong><br>
+                            <a style="font-family:'微软雅黑 light', sans-serif;">此区域将显示模型对图像的判断结果，例如“儒雅行为”“涂鸦行为”等。</a>
+                        </div>
+                        
+                        <div class="image-box">
+                            <div id="resultOutput">
+                                <span class="result-label">识别结果：</span>
+                                <br>
+                                <span class="actual-result">请上传图片后查看结果</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+                <div class="step-label">结果反馈</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
