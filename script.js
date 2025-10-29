@@ -205,7 +205,7 @@ processButton.addEventListener('click', function() {
                 resultColor = '#f0ad4e'; 
                 break;
             case 'PASTE': 
-                actualResultText = '触摸行为'; 
+                actualResultText = '跑跳行为'; 
                 resultColor = '#f0ad4e'; 
                 break;
             case 'GRAFFITI':
